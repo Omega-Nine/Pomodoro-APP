@@ -102,7 +102,7 @@ const button = document.querySelector('#add-task-btn');
 button.addEventListener('click', function() { 
     try{
         const resultValue = title.value;
-        const task = createTask(resultValue, "Практика работы с DOM фыважфывоажфывжажфываэфывраовжащофызщаозукофыэакрщфыщжуркжфыущратфывжатывдфатдфывалтфывэатэфывадфывоьалфывдаджфываждфыважфываофывожауыщзаоэфызаолэузкшэфыокофжы", 'urgent', '2026-11-27', '5', '2026-11-26');
+        const task = createTask(resultValue, "Практика работы с DOM", 'urgent', '2026-12-27', '5', '2026-12-28');
         addTask(task);
         renderTasks();
         title.value = '';

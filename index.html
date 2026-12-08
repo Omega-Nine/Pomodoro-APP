@@ -7,18 +7,18 @@
     <title>pomodoro-app</title>
   </head>
   <body>
-    
+     
     <header class="header">
-      <img src="/Logo.svg" alt="">
+      <img src="/Logo.svg" alt="Pomodoro App">
 
       <nav class="nav">
-        <button type="button" class="nav-toggle"></button>
+        <button type="button" class="nav-toggle" aria-label="Toggle navigation"></button>
 
         <ul class="nav-list">
-          <li class="nav-item"><a href="#"></a>Trash</li>
-          <li class="nav-item"><a href="#"></a>Task List</li>
-          <li class="nav-item"><a href="#"></a>Reports</li>
-          <li class="nav-item"><a href="#"></a>Settings</li>
+          <li class="nav-item"><a href="#">Trash</a></li>
+          <li class="nav-item"><a href="#">Task List</a></li>
+          <li class="nav-item"><a href="#">Reports</a></li>
+          <li class="nav-item"><a href="#">Settings</a></li>
         </ul> 
       </nav>
     </header>
@@ -42,7 +42,56 @@
 
         
       </section>
-    </main>  
+    </main>
+    
+    <dialog id="task-dialog" aria-labelledby="dialog-title">
+      <h2 id="dialog-title">Create task</h2>
+
+      <form id="task-form-create">
+        <div class="form-field">
+          <label for="task-title">Title</label>
+          <input type="text" id="task-title" name="title" required>
+        </div>
+
+        <div class="form-field">
+          <label for="task-description">Description</label>
+          <textarea id="task-description" name="description"></textarea>
+        </div>
+
+        <div class="form-field">
+          <label for="task-priority">Priority</label>
+          <select id="task-priority" name="priority">
+            <option value="medium" selected>medium</option>
+            <option value="low">low</option>
+            <option value="high">high</option>
+            <option value="urgent">urgent</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="task-deadline">Deadline</label>
+            <input type="date" id="task-deadline" name="deadline">
+          </div>
+
+          <div class="form-field">
+            <label for="task-scheduledFor">Scheduled For</label>
+            <input type="date" id="task-scheduledFor" name="scheduledFor">
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="task-plannedpomodoros">Planned Pomodoros</label>
+          <input type="number" id="task-plannedpomodoros" name="plannedPomodoros" min="1" step="1">
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" id="task-btn-create">Create</button>
+          <button type="button" id="task-btn-cancel">Cancel</button>
+        </div>
+
+      </form>
+    </dialog>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
