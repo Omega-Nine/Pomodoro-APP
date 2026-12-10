@@ -52,11 +52,11 @@ function renderTasks() {
             divText.append(pDescription);
         }
 
-        if(task.priority !== null) {
-            const pPriority = document.createElement('p');
-            pPriority.textContent = `Deadline: ${task.deadline}`;
-            pPriority.classList.add('task-deadline');
-            divTaskMeta.append(pPriority);
+        if(task.deadline !== null) {
+            const pDeadline = document.createElement('p');
+            pDeadline.textContent = `Deadline: ${task.deadline}`;
+            pDeadline.classList.add('task-deadline');
+            divTaskMeta.append(pDeadline);
         }
 
         if(task.plannedPomodoros !== null) {
@@ -96,20 +96,34 @@ function renderTasks() {
 
 
 const taskContainer = document.querySelector('#task-list');
-const title = document.querySelector('#input-title');
-const button = document.querySelector('#add-task-btn');
+const addButton = document.querySelector('#add-task-btn');
+const taskDialog = document.querySelector('#task-dialog');
+const cancelButton = document.querySelector('#task-btn-cancel');
+const taskForm = document.querySelector('#task-form-create');
 
-button.addEventListener('click', function() { 
+addButton.addEventListener('click', function() { 
+   taskDialog.showModal();
+});
+
+cancelButton.addEventListener('click', function() {
+    taskDialog.close();
+});
+
+taskForm.addEventListener('submit', function(event) {
+    event.preventDefault();
+    const formData = new FormData(taskForm);
     try{
-        const resultValue = title.value;
-        const task = createTask(resultValue, "Практика работы с DOM", 'urgent', '2026-12-27', '5', '2026-12-28');
+        const taskData = Object.fromEntries(formData);
+        const task = createTask(taskData);
         addTask(task);
         renderTasks();
-        title.value = '';
+        taskForm.reset();
+        taskDialog.close();
     } catch(err) {
         console.log("Произошла ошибка:", err.message);
     }
 });
+
 
 
 

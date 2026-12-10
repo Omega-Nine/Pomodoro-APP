@@ -73,35 +73,41 @@ function validateTaskData(validData) {
         throw new Error('Invalid priority');
     }
 
-    if(validData.deadline !== null) {
+    let normalizedDeadline = null;
+
+    if(validData.deadline !== "" && validData.deadline !== null) {
         if(!isValidDate(validData.deadline)) {
             throw new Error("Invalid deadline");
         }
+
+        normalizedDeadline = validData.deadline;
     } 
+
+    let normalizedScheduledFor = null;
             
-    if(validData.scheduledFor !== null) {
+    if(validData.scheduledFor !== "" && validData.scheduledFor !== null) {
         if(isValidDate(validData.scheduledFor) === false) {
             throw new Error("Invalid scheduledFor");
         }
+
+        normalizedScheduledFor = validData.scheduledFor;
     }
 
-    if(validData.deadline !== null && validData.scheduledFor !== null) {
-        if(validData.scheduledFor > validData.deadline) {
+    if(normalizedDeadline !== null && normalizedScheduledFor !== null) {
+        if(normalizedScheduledFor > normalizedDeadline) {
             throw new Error('Scheduled date cannot be after deadline');
         }
     }
 
     const priority = validData.priority;
-    const deadline = validData.deadline;
-    const scheduledFor = validData.scheduledFor;
 
     const validTask = {
         title: normalizedTitle,
         description: normalizedDescription,
         priority,
-        deadline,
+        deadline: normalizedDeadline,
         plannedPomodoros: normalizedPlannedPomodoros,
-        scheduledFor
+        scheduledFor: normalizedScheduledFor
     }
 
     return validTask;
@@ -109,14 +115,14 @@ function validateTaskData(validData) {
 
 
 
-function createTask(title, description = null, priority = 'medium', deadline = null, plannedPomodoros = null, scheduledFor = null) {
+function createTask({title, description = null, priority = 'medium', deadline = null, scheduledFor = null, plannedPomodoros = null}) {
     const inputData = {
         title,
         description,
         priority,
         deadline,
-        plannedPomodoros,
-        scheduledFor
+        scheduledFor,
+        plannedPomodoros
     };
 
     const validatedData = validateTaskData(inputData);
