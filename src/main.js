@@ -118,17 +118,23 @@ const cancelButton = document.querySelector('#task-btn-cancel');
 const taskForm = document.querySelector('#task-form-create');
 const dialogTitle = document.querySelector('#dialog-title');
 const createButton = document.querySelector('#task-btn-create');
+const errorMessage = document.querySelector('#error');
 let editingTaskId = null;
 
 addButton.addEventListener('click', function() {
     editingTaskId = null;
     taskForm.reset();
     dialogTitle.textContent = 'Add task';
+    createButton.textContent = 'Create';
     taskDialog.showModal();
 });
 
 cancelButton.addEventListener('click', function() {
     taskDialog.close();
+});
+
+taskDialog.addEventListener('close', function() {
+    errorMessage.textContent = "";
 });
 
 taskForm.addEventListener('submit', function(event) {
@@ -145,11 +151,12 @@ taskForm.addEventListener('submit', function(event) {
                 throw new Error("Task not found.")
             }
         }
+        
         renderTasks();
         taskForm.reset();
         taskDialog.close();
     } catch(err) {
-        console.log("Произошла ошибка:", err.message);
+        errorMessage.textContent = err.message;
     }
 });
 

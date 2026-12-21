@@ -244,3 +244,14 @@
 #task-dialog::backdrop{
     background-color: rgba(0, 0, 0, 0.4);
 }
+
+.err-message{
+    color: #b91c1c;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.err-message:empty{
+    display: none;
+}
