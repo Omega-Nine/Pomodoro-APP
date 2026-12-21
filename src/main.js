@@ -82,6 +82,8 @@ function renderTasks() {
             taskForm.elements.namedItem('deadline').value = task.deadline ?? '';
             taskForm.elements.namedItem('scheduledFor').value = task.scheduledFor ?? '';
             taskForm.elements.namedItem('plannedPomodoros').value = task.plannedPomodoros ?? '';
+            dialogTitle.textContent = 'Edit task';
+            createButton.textContent = 'Save';
             taskDialog.showModal();
         });
         
@@ -114,11 +116,14 @@ const addButton = document.querySelector('#add-task-btn');
 const taskDialog = document.querySelector('#task-dialog');
 const cancelButton = document.querySelector('#task-btn-cancel');
 const taskForm = document.querySelector('#task-form-create');
+const dialogTitle = document.querySelector('#dialog-title');
+const createButton = document.querySelector('#task-btn-create');
 let editingTaskId = null;
 
 addButton.addEventListener('click', function() {
     editingTaskId = null;
-    taskForm.reset(); 
+    taskForm.reset();
+    dialogTitle.textContent = 'Add task';
     taskDialog.showModal();
 });
 
