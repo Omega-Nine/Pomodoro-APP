@@ -1,4 +1,4 @@
-import { validateTaskData } from "./task.js";
+import { validateTaskData, validateDeadline } from "./task.js";
 
 const taskList = [];
 
@@ -50,6 +50,10 @@ function updateTask(id, changes) {
     };
 
     const validObject = validateTaskData(changesTask);
+
+    if(task.deadline !== validObject.deadline && validObject.deadline !== null) {
+        validateDeadline(validObject.deadline);
+    }
 
     for(let i = 0; i < keys.length; i++) {
         task[keys[i]] = validObject[keys[i]];

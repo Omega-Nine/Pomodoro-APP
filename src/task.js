@@ -113,6 +113,22 @@ function validateTaskData(validData) {
     return validTask;
 }
 
+function validateDeadline(deadline) {
+    const today = new Date();
+    const month = today.getMonth() + 1;
+    const normalizedMonth = String(month).padStart(2, "0");
+
+    const day = today.getDate();
+    const normalizedDay = String(day).padStart(2, "0");
+
+    const year = today.getFullYear();
+    const fullDate = `${year}-${normalizedMonth}-${normalizedDay}`;
+
+    if(deadline !== null && deadline < fullDate) {
+        throw new Error('Impossible deadline');
+    }
+}
+
 
 
 function createTask({title, description = null, priority = 'medium', deadline = null, scheduledFor = null, plannedPomodoros = null}) {
@@ -126,20 +142,7 @@ function createTask({title, description = null, priority = 'medium', deadline = 
     };
 
     const validatedData = validateTaskData(inputData);
-
-    const today = new Date();
-    const month = today.getMonth() + 1;
-    const normalizedMonth = String(month).padStart(2, "0");
-
-    const day = today.getDate();
-    const normalizedDay = String(day).padStart(2, "0");
-
-    const year = today.getFullYear();
-    const fullDate = `${year}-${normalizedMonth}-${normalizedDay}`;
-
-    if(validatedData.deadline !== null && validatedData.deadline < fullDate) {
-        throw new Error('Impossible deadline');
-    }
+    validateDeadline(validatedData.deadline);
 
     const id = crypto.randomUUID();
     const createdAt = new Date();
@@ -158,6 +161,5 @@ function createTask({title, description = null, priority = 'medium', deadline = 
     return task;
 }
 
-export { createTask };
-export { validateTaskData };
+export { createTask, validateTaskData, validateDeadline};
 

@@ -27,8 +27,11 @@ function renderTasks() {
         spanPriority.textContent = task.priority;
         spanPriority.classList.add('task-priority');
         spanPriority.classList.add(`priority-${task.priority}`);
-        
 
+        const buttonEdit = document.createElement('button');
+        buttonEdit.textContent = 'Edit';
+        buttonEdit.classList.add('edit-btn');
+        
         const buttonDelete = document.createElement('button');
         buttonDelete.textContent = 'Delete';
         buttonDelete.classList.add('delete-btn');
@@ -70,6 +73,17 @@ function renderTasks() {
             pScheduledFor.textContent = `Planned: ${task.scheduledFor}`;
             divTaskMeta.append(pScheduledFor);
         }
+
+        buttonEdit.addEventListener('click', function() {
+            editingTaskId = task.id;
+            taskForm.elements.namedItem('title').value = task.title;
+            taskForm.elements.namedItem('description').value = task.description ?? '';
+            taskForm.elements.namedItem('priority').value = task.priority;
+            taskForm.elements.namedItem('deadline').value = task.deadline ?? '';
+            taskForm.elements.namedItem('scheduledFor').value = task.scheduledFor ?? '';
+            taskForm.elements.namedItem('plannedPomodoros').value = task.plannedPomodoros ?? '';
+            taskDialog.showModal();
+        });
         
 
         buttonDelete.addEventListener('click', function() {
@@ -88,7 +102,7 @@ function renderTasks() {
         });
         
         divText.append(divTaskMeta);
-        buttonsContainer.append(buttonComplete, buttonDelete);
+        buttonsContainer.append(buttonComplete, buttonDelete, buttonEdit);
         divTask.append(divText, spanPriority, buttonsContainer);
         taskContainer.append(divTask);
     };
@@ -100,9 +114,12 @@ const addButton = document.querySelector('#add-task-btn');
 const taskDialog = document.querySelector('#task-dialog');
 const cancelButton = document.querySelector('#task-btn-cancel');
 const taskForm = document.querySelector('#task-form-create');
+let editingTaskId = null;
 
-addButton.addEventListener('click', function() { 
-   taskDialog.showModal();
+addButton.addEventListener('click', function() {
+    editingTaskId = null;
+    taskForm.reset(); 
+    taskDialog.showModal();
 });
 
 cancelButton.addEventListener('click', function() {
@@ -114,8 +131,15 @@ taskForm.addEventListener('submit', function(event) {
     const formData = new FormData(taskForm);
     try{
         const taskData = Object.fromEntries(formData);
-        const task = createTask(taskData);
-        addTask(task);
+        if(editingTaskId === null) {
+            const task = createTask(taskData);
+            addTask(task);
+        } else{
+            const updatedTask = updateTask(editingTaskId, taskData);
+            if(updatedTask === null) {
+                throw new Error("Task not found.")
+            }
+        }
         renderTasks();
         taskForm.reset();
         taskDialog.close();
@@ -123,6 +147,7 @@ taskForm.addEventListener('submit', function(event) {
         console.log("Произошла ошибка:", err.message);
     }
 });
+
 
 
 
