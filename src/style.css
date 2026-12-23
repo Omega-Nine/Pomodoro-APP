@@ -255,3 +255,8 @@
 .err-message:empty{
     display: none;
 }
+
+.restore-btn{
+    background-color: #DBEAFE;
+    color: #1E40AF;
+}
