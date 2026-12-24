@@ -71,6 +71,17 @@ function createTaskActions(task, view) {
     return buttonsContainer;
 }
 
+function renderTaskHeader(view) {
+    
+    if(view === 'trash') {
+        taskListTitle.textContent = 'Trash';
+        addButton.hidden = true;
+    } else{
+        taskListTitle.textContent = 'My Tasks';
+        addButton.hidden = false;
+    }
+}
+
 function renderTasks() {
     taskContainer.replaceChildren();
     let taskList;
@@ -80,6 +91,22 @@ function renderTasks() {
         taskList = getDeletedTasks();
     }
 
+    renderTaskHeader(currentTaskView);
+
+    if(taskList.length === 0) {
+        const pMessage = document.createElement('p');
+        pMessage.classList.add('empty-message');
+        if(currentTaskView === 'active') {
+            pMessage.textContent = 'No tasks yet';
+        } else{
+            pMessage.textContent = 'Trash is empty';
+        }
+
+        taskContainer.append(pMessage);
+
+        return;
+    }
+    
     for(const task of taskList) {
         const divTask = document.createElement('div');
         divTask.classList.add('task-card');
@@ -149,6 +176,7 @@ const createButton = document.querySelector('#task-btn-create');
 const errorMessage = document.querySelector('#error');
 const trashLink = document.querySelector('#trashlist');
 const activeLink = document.querySelector('#activelist');
+let taskListTitle = document.querySelector('.task-list-title');
 let editingTaskId = null;
 let currentTaskView = 'active';
 
@@ -202,6 +230,8 @@ taskForm.addEventListener('submit', function(event) {
         errorMessage.textContent = err.message;
     }
 });
+
+renderTasks();
 
 
 

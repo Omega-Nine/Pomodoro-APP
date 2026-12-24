@@ -260,3 +260,13 @@
     background-color: #DBEAFE;
     color: #1E40AF;
 }
+
+.empty-message{
+    font-size: 16px;
+    color: #6B7280;
+    text-align: center;
+    padding: 32px 0px;
+    border-radius: 12px;
+    border: 1px dashed #D1D5DB;
+    background-color: #F9FAFB;
+}
